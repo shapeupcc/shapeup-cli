@@ -184,6 +184,12 @@ Give the subagent this, filled in:
 >    tests, taking screenshots), and at least every 20 minutes, run
 >    `shapeup --profile <profile> inbox start <request id> --status "<a few words>"`. After 30 minutes
 >    without one, the issue says you stopped responding.
+>
+>    On a scope in a cycle, keep its hill chart dot honest instead. Just before you reply, move it
+>    to where the work stands: `shapeup --profile <profile> scopes position <scope id> <0-100>`.
+>    Below 50 means there are still unknowns, so say what they are in the reply. Past 50 means
+>    everything is figured out and only doing it is left. Stop at 90: the last part is
+>    whoever reviews and merges it, and they move it to 100.
 > 6. If the work changes anything people see, compare it the way a careful reviewer would:
 >    - From your diff, list the screens and states it touches, including the ones it could break.
 >    - Run the main branch beside yours: check main out into a git worktree outside this
