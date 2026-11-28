@@ -185,7 +185,9 @@ Give the subagent this, filled in:
 >    `shapeup --profile <profile> inbox start <request id> --status "<a few words>"`. After 30 minutes
 >    without one, the issue says you stopped responding.
 >
->    On a scope in a cycle, keep its hill chart dot honest instead. Just before you reply, move it
+>    On a scope in a cycle, show you're on it by assigning yourself as soon as you start:
+>    `shapeup --profile <profile> scopes assign <scope id>`. Leave the dot where it is: it shows
+>    what's understood, not who's working. Just before you reply, move it
 >    to where the work stands: `shapeup --profile <profile> scopes position <scope id> <0-100>`.
 >    Below 50 means there are still unknowns, so say what they are in the reply. Past 50 means
 >    everything is figured out and only doing it is left. Stop at 90: the last part is
