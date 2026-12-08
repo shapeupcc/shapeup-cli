@@ -196,7 +196,9 @@ Branch on `retryable` to decide retry-vs-abandon; `false` means "no known reason
 | Create scope | `shapeup scopes create --pitch <id> "Title"` |
 | Update hill position | `shapeup scopes position <id> <0-100>` |
 | Hill chart history | `shapeup scopes history <id> --json` |
-| Delete scope | `shapeup scopes delete <id> --yes` |
+| Cut scope (chose not to do it) | `shapeup scopes cut <id> --reason "Why"` |
+| Restore cut scope | `shapeup scopes restore <id>` |
+| Delete scope (made by mistake) | `shapeup scopes delete <id> --yes` |
 | Assign to scope | `shapeup scopes assign <id>` (self) / `--user <id>` |
 | Unassign from scope | `shapeup scopes unassign <id>` (self) / `--user <id>` |
 | List tasks | `shapeup tasks list --pitch <id> --json` |

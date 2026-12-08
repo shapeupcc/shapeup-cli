@@ -84,6 +84,7 @@ FLAG shapeup pitches --title string
 FLAG shapeup pitches --user string
 FLAG shapeup scopes --color string
 FLAG shapeup scopes --pitch string
+FLAG shapeup scopes --reason string
 FLAG shapeup scopes --title string
 FLAG shapeup scopes --user string
 FLAG shapeup streams --all bool
@@ -157,10 +158,12 @@ SUB shapeup pitches unassign
 SUB shapeup pitches update
 SUB shapeup scopes assign
 SUB shapeup scopes create
+SUB shapeup scopes cut
 SUB shapeup scopes delete
 SUB shapeup scopes history
 SUB shapeup scopes list
 SUB shapeup scopes position
+SUB shapeup scopes restore
 SUB shapeup scopes show
 SUB shapeup scopes unassign
 SUB shapeup scopes update

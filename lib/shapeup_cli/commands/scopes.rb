@@ -15,7 +15,9 @@ module ShapeupCli
             { name: "update", short: "Update scope title or color", path: "shapeup scopes update <id> --title \"New\"" },
             { name: "position", short: "Update hill chart position (0-100)", path: "shapeup scopes position <id> <position>" },
             { name: "history", short: "Show hill chart trajectory", path: "shapeup scopes history <id>" },
-            { name: "delete", short: "Delete a scope (must have no tasks or comments)", path: "shapeup scopes delete <id>" },
+            { name: "cut", short: "Cut a scope the team chose not to do, keeping its tasks and comments", path: "shapeup scopes cut <id> [--reason \"Why\"]" },
+            { name: "restore", short: "Restore a cut scope", path: "shapeup scopes restore <id>" },
+            { name: "delete", short: "Delete a scope made by mistake (must have no tasks or comments)", path: "shapeup scopes delete <id>" },
             { name: "assign", short: "Assign a user", path: "shapeup scopes assign <id> [--user <id>]" },
             { name: "unassign", short: "Unassign a user", path: "shapeup scopes unassign <id> [--user <id>]" }
           ],
@@ -23,13 +25,16 @@ module ShapeupCli
             { name: "user", type: "string", usage: "User ID or 'me' (assign/unassign; defaults to me)" },
             { name: "pitch", type: "string", usage: "Pitch ID (required for list and create)" },
             { name: "title", type: "string", usage: "Scope title (for create/update)" },
-            { name: "color", type: "string", usage: "Hex color code (for update)" }
+            { name: "color", type: "string", usage: "Hex color code (for update)" },
+            { name: "reason", type: "string", usage: "Why the scope was cut, posted as a comment (for cut)" }
           ],
           examples: [
             "shapeup scopes list --pitch 42",
             "shapeup scopes create --pitch 42 \"User onboarding\"",
             "shapeup scopes update 7 --title \"Revised onboarding\"",
             "shapeup scopes position 7 50",
+            "shapeup scopes cut 7 --reason \"Out of appetite this cycle\"",
+            "shapeup scopes restore 7",
             "shapeup scopes delete 7"
           ]
         }
@@ -44,6 +49,8 @@ module ShapeupCli
         when "update"   then update
         when "position" then position
         when "history"  then history
+        when "cut"      then cut
+        when "restore"  then restore
         when "delete"   then delete
         when "assign"   then assign_to("Scope", "scopes")
         when "unassign" then unassign_from("Scope", "scopes")
@@ -126,6 +133,33 @@ module ShapeupCli
           result = call_tool("update_scope", **args)
 
           render result, summary: "Scope ##{scope_id} updated"
+        end
+
+        def cut
+          scope_id = positional_arg(1) || abort("Usage: shapeup scopes cut <id> [--reason \"Why\"]")
+          args = { scope: scope_id.to_s }
+          args[:reason] = extract_option("--reason") if @remaining.include?("--reason")
+
+          result = call_tool("cut_scope", **args)
+
+          render result,
+            summary: "Scope ##{scope_id} cut",
+            breadcrumbs: [
+              { cmd: "shapeup scopes restore #{scope_id}", description: "Restore it" },
+              { cmd: "shapeup scopes list --pitch <id>", description: "List live and cut scopes" }
+            ]
+        end
+
+        def restore
+          scope_id = positional_arg(1) || abort("Usage: shapeup scopes restore <id>")
+
+          result = call_tool("restore_scope", scope: scope_id.to_s)
+
+          render result,
+            summary: "Scope ##{scope_id} restored",
+            breadcrumbs: [
+              { cmd: "shapeup scopes list --pitch <id>", description: "List scopes" }
+            ]
         end
 
         def delete

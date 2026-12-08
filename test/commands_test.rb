@@ -309,6 +309,17 @@ class CommandsTest < Minitest::Test
     assert_tool(ShapeupCli::Commands::Scopes, %w[list --pitch 42], "list_scopes", package: "42")
   end
 
+  def test_scopes_cut_with_and_without_reason
+    assert_tool(ShapeupCli::Commands::Scopes, [ "cut", "7", "--reason", "Out of appetite" ], "cut_scope", scope: "7", reason: "Out of appetite")
+
+    _, args = capture_calls(ShapeupCli::Commands::Scopes, %w[cut 7]).find { |n, _| n == "cut_scope" }
+    assert_equal({ scope: "7" }, args)
+  end
+
+  def test_scopes_restore
+    assert_tool(ShapeupCli::Commands::Scopes, %w[restore 7], "restore_scope", scope: "7")
+  end
+
   def test_scopes_show_and_history
     assert_tool(ShapeupCli::Commands::Scopes, %w[show 7], "show_scope", scope: "7")
     assert_tool(ShapeupCli::Commands::Scopes, %w[history 7], "list_scope_history", scope: "7")
